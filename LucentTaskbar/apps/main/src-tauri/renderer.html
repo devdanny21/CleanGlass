@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucent Taskbar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header - Liquid glass effect */
+        .header {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        /* Widget Grid */
+        .widget-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 24px;
+        }
+
+        /* Individual Widget */
+        .widget {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 14px;
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Git Commit Tree Widget */
+        .git-widget h3 {
+            color: #e94560;
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+
+        .commit-list {
+            list-style: none;
+        }
+
+        .commit-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 13px;
+        }
+
+        .commit-hash {
+            color: rgba(255, 255, 255, 0.6);
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .commit-message {
+            color: #fff;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            flex-grow: 1;
+        }
+
+        /* Calendar Widget */
+        .calendar-widget h3 {
+            color: #4ecca3;
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+
+        .calendar-month {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            text-align: center;
+        }
+
+        .month-day {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 13px;
+            padding: 8px 0;
+        }
+
+        .month-day.today {
+            background: rgba(78, 204, 163, 0.3);
+            border-radius: 4px;
+        }
+
+        /* AI Usage Widget */
+        .ai-widget h3 {
+            color: #9b59b6;
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+
+        .stat-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* System Controls Widget */
+        .system-controls h3 {
+            color: #f1c40f;
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+
+        .control-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+
+        .control-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+        }
+
+        .volume-slider {
+            width: 100px;
+            height: 6px;
+            -webkit-appearance: none;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: rgba(241, 196, 15, 0.8);
+            border-radius: 50%;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .widget-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Lucents Taskbar</h1>
+            <p class="subtitle">A Windows taskbar inspired by Apple's design • Git Commit Tree • Calendar • AI Stats</p>
+        </div>
+
+        <!-- Widget Grid -->
+        <div class="widget-grid">
+            <!-- Git Commit Tree Widget -->
+            <div class="widget git-widget">
+                <h3>Git Commit Tree</h3>
+                <ul class="commit-list" id="git-commits">
+                    <li class="commit-item">
+                        <span class="commit-hash">#000123</span>
+                        <span class="commit-message">feat: initial Lucent Taskbar implementation</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Calendar Widget -->
+            <div class="widget calendar-widget">
+                <h3>Calendar</h3>
+                <div class="calendar-month" id="calendar"></div>
+            </div>
+
+            <!-- AI Usage Stats Widget -->
+            <div class="widget ai-widget">
+                <h3>AI Usage Statistics</h3>
+                <div class="stat-grid" id="ai-stats">
+                    <div class="stat-item">
+                        <div class="stat-label">Total Tokens Used</div>
+                        <div class="stat-value">1.5M tokens</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Avg Response Time</div>
+                        <div class="stat-value">245ms</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Monthly Trend</div>
+                        <div class="stat-value">+12.5% ↑</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Controls Widget -->
+            <div class="widget system-controls">
+                <h3>System Controls</h3>
+                <div class="control-item">
+                    <span class="control-label">Volume</span>
+                    <input type="range" class="volume-slider" value="75" min="0" max="100">
+                </div>
+                <div class="control-item">
+                    <span class="control-label">Mute Status</span>
+                    <span style="color: #2ecc71; font-size: 13px;">● Unmuted</span>
+                </div>
+                <div class="control-item">
+                    <span class="control-label">Power Button</span>
+                    <span style="color: rgba(241, 196, 15, 0.8); font-size: 13px;">● Visible</span>
+                </div>
+                <div class="control-item">
+                    <span class="control-label">Current Date</span>
+                    <span style="color: rgba(255, 255, 255, 0.9); font-size: 13px;" id="current-date"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load commit data from localStorage or use defaults
+        const gitData = JSON.parse(localStorage.getItem('lucent-git-commits')) || [
+            { hash: '000123', message: 'feat: initial Lucent Taskbar implementation' },
+            { hash: '000456', message: 'feat: liquid glass taskbar effect' },
+            { hash: '000789', message: 'feat: git commit tree widget integration' },
+            { hash: '000abc', message: 'feat: calendar and AI usage stats' }
+        ];
+
+        // Render commit list
+        const gitContainer = document.getElementById('git-commits');
+        gitData.forEach(commit => {
+            const li = document.createElement('li');
+            li.className = 'commit-item';
+            li.innerHTML = `
+                <span class="commit-hash">#${commit.hash}</span>
+                <span class="commit-message">${commit.message}</span>
+            `;
+            gitContainer.appendChild(li);
+        });
+
+        // Generate calendar
+        const currentYear = new Date().getFullYear();
+        const currentMonth = new Date().getMonth();
+
+        const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const monthDays = [[0, 1], [3, 2], [5, 2], [8, 2], [0, 3], [3, 3], [5, 2]];
+
+        let dayCount = monthDays[currentMonth];
+        for (let i = 0; i < dayCount.length; i++) {
+            const dayIndex = dayCount[i] + 1;
+            document.getElementById('calendar').appendChild(document.createTextNode(dayIndex));
+        }
+
+        // Set current date in system controls widget
+        const currentDate = new Date().toLocaleDateString('en-US', {
+            weekday: 'short',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+        document.getElementById('current-date').textContent = currentDate;
+
+        // Save git data to localStorage
+        localStorage.setItem('lucent-git-commits', JSON.stringify(gitData));
+    </script>
+</body>
+</html>

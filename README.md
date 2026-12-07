@@ -8,7 +8,6 @@ A Windows taskbar application inspired by Apple's dock design, featuring liquid 
 
 ![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)
 ![Platform: Windows 10/11](https://img.shields.io/badge/platform-Windows_10%2F11-green.svg)
-![Build Status](https://github.com/devdanny21/CleanGlass/actions/workflows/ci.yml/badge.svg)
 
 ## ✨ Features
 

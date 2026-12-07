@@ -172,4 +172,6 @@ Apache License 2.0 - See LICENSE file for details
 
 ---
 
+**⚡ Powered by my NVIDIA RTX 5070 and a local AI: [Ollama](https://ollama.com) running Qwen 3.5 (24B)**
+
 **🤖 Generated with [Claude Code](https://claude.com/claude-code)**

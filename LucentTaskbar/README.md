@@ -1,5 +1,9 @@
 # Lucent Taskbar
 
+> [!WARNING]
+> **This project is unfinished. Please do not install it yet.**
+> It is still under active development, features are incomplete and things may break. Check back later for a stable release.
+
 A Windows taskbar application inspired by Apple's dock design, featuring liquid glass effects and widget integration. Built using the CleanGlass project structure.
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)

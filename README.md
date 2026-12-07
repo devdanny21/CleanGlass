@@ -6,7 +6,7 @@
 
 A Windows taskbar application inspired by Apple's dock design, featuring liquid glass effects and widget integration. Built using the CleanGlass project structure.
 
-![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
+![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)
 ![Platform: Windows 10/11](https://img.shields.io/badge/platform-Windows_10%2F11-green.svg)
 ![Build Status](https://github.com/devdanny21/CleanGlass/actions/workflows/ci.yml/badge.svg)
 
@@ -22,7 +22,7 @@ A Windows taskbar application inspired by Apple's dock design, featuring liquid 
 ## 🏗️ Project Structure
 
 ```
-LucentTaskbar/
+CleanGlass/
 ├── apps/                          # Main application
 │   └── main/                      # Tauri 2 application
 │       ├── Cargo.toml             # Rust dependencies
@@ -34,7 +34,7 @@ LucentTaskbar/
 │   └── src-tauri/
 │       └── renderer.html          # HTML widget interface (liquid glass)
 ├── README.md                      # This file
-├── LICENSE                        # MIT License
+├── LICENSE                        # Apache License 2.0
 └── CHANGELOG.md                   # Version history
 ```
 
@@ -168,7 +168,7 @@ Each widget uses the same styling pattern:
 
 ## 🚀 License
 
-MIT License - See LICENSE file for details
+Apache License 2.0 - See LICENSE file for details
 
 ---
 
